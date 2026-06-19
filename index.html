@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>👹 二等辺三角形 角度マスター</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=Outfit:wght@400;600;700;900&display=swap" rel="stylesheet">
+  <script>
+    window.MathJax = {
+      tex: { inlineMath: [['\\(', '\\)']] },
+      options: { skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre'] },
+      startup: { typeset: false }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <section id="start-screen" class="screen active">
+    <main class="start-card">
+      <div class="logo">👹</div>
+      <h1>二等辺三角形</h1>
+      <p class="subtitle">角度マスター</p>
+      <p class="level-label">レベルをえらぼう</p>
+      <div class="levels">
+        <button class="level active" data-level="1"><b>Lv.1</b><span>底角の基本</span></button>
+        <button class="level" data-level="2"><b>Lv.2</b><span>外角・複合</span></button>
+        <button class="level" data-level="3"><b>Lv.3</b><span>文字式・方程式</span></button>
+      </div>
+      <div class="high-score">👑 最高スコア <strong id="high-score">--</strong> 点</div>
+      <section class="history">
+        <header><b>📋 学習履歴</b><button id="reset-btn">リセット</button></header>
+        <div id="history-list">まだ記録がないよ！</div>
+      </section>
+      <button id="start-btn" class="primary large">スタート！</button>
+    </main>
+  </section>
+
+  <section id="quiz-screen" class="screen">
+    <header class="quiz-header">
+      <button id="quit-btn" class="quiet">ホーム</button>
+      <b>👹 二等辺三角形 <span id="level-tag">Lv.1</span></b>
+      <div><span id="counter">Q 1 / 5</span><div class="progress"><div id="progress-fill"></div></div></div>
+      <strong id="score">0点</strong>
+    </header>
+    <main class="quiz-main">
+      <section class="work">
+        <article class="question-card">
+          <div>
+            <p id="question-kind" class="kind"></p>
+            <div id="question-text" class="question-text"></div>
+          </div>
+          <div id="diagram" class="diagram" aria-label="問題の三角形"></div>
+        </article>
+        <div id="response-row" class="response-row">
+          <section class="answer-card">
+            <div class="answer-line"><span id="answer-angle-label">\( \angle ABC = \)</span><div class="math-wrap"><math-field id="answer" virtual-keyboard-mode="off"></math-field></div>\( {}^\circ \)</div>
+            <p>※半角数字で入力してね。</p>
+          </section>
+          <section id="feedback" class="feedback hidden"></section>
+        </div>
+      </section>
+      <aside class="hints">
+        <button id="hint-btn" class="hint-btn">ヒント</button>
+        <div id="hint-warning" class="warning hidden">⚠️ 次のヒントは答えだよ！見ると不正解で確定します。</div>
+        <div id="hint-list"></div>
+      </aside>
+    </main>
+    <footer><button id="submit-btn" class="primary">判定する</button><button id="next-btn" class="secondary hidden">次へ</button></footer>
+  </section>
+
+  <section id="result-screen" class="screen">
+    <main class="result-card">
+      <h2>結果発表！</h2>
+      <div id="result-score" class="result-score"></div>
+      <p id="result-message" class="result-message"></p>
+      <section class="review"><h3>振り返り</h3><div id="review-list"></div></section>
+      <div class="result-actions">
+        <button id="retry-btn" class="primary">もう一度</button>
+        <button id="wrong-btn" class="secondary hidden">まちがいだけ復習</button>
+        <button id="home-btn" class="secondary">ホームへ</button>
+      </div>
+    </main>
+  </section>
+
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+  <script src="https://unpkg.com/mathlive@0.98.4/dist/mathlive.min.js"></script>
+  <script src="questions.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>
