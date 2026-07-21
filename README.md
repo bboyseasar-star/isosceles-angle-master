@@ -16,4 +16,4 @@
 - canvas-confetti — ISC License
 - BIZ UDPGothic / Outfit — SIL Open Font License 1.1
 
-学習履歴と最高スコアはブラウザ内の `localStorage` にのみ保存し、外部へ送信しません。
+学習履歴と最高スコアはブラウザ内の `localStorage` にのみ保存され、アプリ運営者へ送信されません。数式・入力・演出・フォントの読み込みのため、利用者のブラウザはGoogle Fonts、jsDelivr、UNPKGへ接続します。詳しくは[NOTICE.md](./NOTICE.md)を確認してください。
