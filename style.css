@@ -9,4 +9,36 @@
 .hints{padding:13px;overflow:auto}.hint-btn{width:100%;background:#fef3c7;border:2px solid #fde68a;color:#92400e}.warning{margin-top:9px;padding:9px;background:#fef2f2;border:1px solid #fecaca;border-radius:10px;color:#991b1b;font-weight:900;font-size:13px}.hint-item{margin-top:9px;padding:9px;background:#fff7ed;border-left:5px solid var(--orange);border-radius:10px;line-height:1.55;font-weight:700}.hint-item.answer{background:#fef2f2;border-left-color:var(--red)}
 footer{position:fixed;left:0;right:0;bottom:0;height:70px;padding:9px;background:rgba(255,255,255,.97);border-top:1px solid var(--line);display:flex;justify-content:center;gap:12px}footer button{min-width:180px}
 .result-card{text-align:center}.result-card h2{font-size:31px}.result-score{font-size:51px;font-weight:900;color:var(--orange);margin:5px}.result-message{font-size:19px;font-weight:900}.review{min-height:0;flex:1;text-align:left;margin-top:10px}.review-list,#review-list{height:100%;overflow:auto}.review-item{padding:10px;margin-top:7px;background:#f8fafc;border:1px solid var(--line);border-radius:12px;line-height:1.55}.result-actions{display:flex;gap:9px;margin-top:10px}.result-actions button{flex:1}
-@media(max-width:900px){html,body{overflow:auto}.screen{height:auto;min-height:100vh}.quiz-main{height:auto;grid-template-columns:1fr;margin-bottom:80px}.question-card{grid-template-columns:1fr}.diagram{height:300px}.response-row,.response-row.has-feedback{grid-template-columns:1fr}.quiz-header{height:auto;grid-template-columns:1fr auto}.quiz-header>div{grid-column:1/-1}.levels{grid-template-columns:1fr}.start-card,.result-card{height:auto;min-height:calc(100vh - 28px)}}
+
+
+/* △（分母だけマイナス：0点） */
+.feedback.tri{background:#fef3c7;border-color:#d97706;color:#78350f}
+
+/* クイズ画面は 1 画面に収める（ヘッダー・問題・解答・ボタンを縦の grid で割り振り、全体はスクロールしない） */
+#quiz-screen.active{display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:10px;height:100vh;height:100dvh}
+.quiz-main{height:auto;min-height:0;margin:0 auto;width:100%}
+.work{min-height:0}
+.question-card{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);align-items:stretch}
+.question-card>div:first-child{min-height:0;overflow:auto;align-self:center}
+.diagram{min-height:0}
+.diagram svg{max-height:100%}
+.response-row{min-height:0;grid-template-columns:minmax(0,560px)}
+.response-row.has-feedback{grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr)}
+.feedback{max-height:none;min-height:0}
+footer{position:static;height:auto;padding:0;background:none;border:0}
+footer button{padding:11px 20px}
+.hints{min-height:0}
+@media(max-width:1100px){.quiz-main{grid-template-columns:minmax(0,1fr) 220px;gap:10px}.question-text{font-size:18px;line-height:1.55}.question-card{padding:10px}.response-row{min-height:0}.feedback{font-size:14px;line-height:1.45}.answer-line{font-size:19px}}
+@media(max-width:900px){.screen{padding:8px}#quiz-screen.active{gap:6px}.quiz-header{height:52px;padding:4px 8px;gap:8px;grid-template-columns:auto 1fr minmax(120px,180px) auto}.quiz-header b{font-size:14px;white-space:nowrap}.quiet{padding:7px 9px}.quiz-main{grid-template-columns:minmax(0,1fr) 170px;gap:6px}.work{gap:6px}.question-card{padding:8px;gap:6px}.kind{font-size:13px;margin-bottom:4px}.question-text{font-size:15px;line-height:1.5}.answer-card,.feedback{padding:8px}.answer-line{font-size:17px}.math-wrap{width:92px}math-field{min-height:38px;font-size:19px}.answer-card p{margin-top:4px}.feedback{font-size:13px}.hints{padding:8px}.hint-btn{padding:8px 10px;font-size:14px}.hint-item,.warning{font-size:12px;padding:6px}footer button{min-width:150px;padding:9px 16px}.start-card,.result-card{height:calc(100vh - 16px);padding:12px}.start-card h1{font-size:30px}.logo{font-size:34px}.subtitle{font-size:17px;margin-bottom:6px}.level{padding:7px 5px}.high-score,.history{margin-top:7px;padding:7px 10px}.large{margin-top:7px;font-size:18px}.result-score{font-size:40px}.result-card h2{font-size:26px}}
+@media(max-width:520px){html,body{overflow:auto}.screen.active,#quiz-screen.active{display:block;height:auto;min-height:100vh}.quiz-main{grid-template-columns:1fr;margin:6px 0}.question-card,.response-row,.response-row.has-feedback{grid-template-columns:1fr}.diagram{height:260px}.start-card,.result-card{height:auto;min-height:calc(100vh - 16px)}.levels{grid-template-columns:1fr}footer{position:sticky;bottom:0;padding:6px;background:#fffffff5}}
+
+/* 振り返りの一覧が下のボタンに重ならないようにする */
+.review{display:flex;flex-direction:column}
+.review #review-list{flex:1;min-height:0;height:auto}
+/* ヒントの長い数式が狭いヒント欄の右端で切れないようにする（数式は欄の幅に縮め、入りきらないときだけ横に送れる） */
+.hints{overflow-x:hidden}
+.hint-item{overflow-wrap:anywhere;min-width:0}
+.hint-item mjx-container{display:inline-block!important;max-width:100%;overflow-x:auto;overflow-y:hidden;vertical-align:middle}
+@media(max-width:1100px){.hint-item mjx-container{font-size:92%!important}}
+@media(max-width:900px){.quiz-main{grid-template-columns:minmax(0,1fr) 200px}.hint-item mjx-container{font-size:85%!important}}
+@media(max-width:520px){.quiz-main{grid-template-columns:1fr}} /* スマートフォンは1列（上の900px以下の指定より後に置く） */

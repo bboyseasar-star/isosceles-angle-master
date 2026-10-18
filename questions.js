@@ -108,7 +108,7 @@ const NitohenQuestions = (() => {
       const rightConstant = 10 - x;
       const rightExpr = rightConstant < 0 ? `3x-${Math.abs(rightConstant)}` : `3x+${rightConstant}`;
       return {
-        id:id(), type:'E', title:'底角の文字式から求めよう', answer:base,
+        id:id(), type:'E', title:'底角の文字式から求めよう', answer:base, x,
         text:`\\( \\triangle ABC \\) は、\\( AB=AC \\) の二等辺三角形です。\\( \\angle ABC=(2x+10)^{\\circ} \\)、\\( \\angle ACB=(${rightExpr})^{\\circ} \\) のとき、\\( \\angle ABC \\) の大きさを求めなさい。`,
         target:'ABC',
         diagram:{ mode:'algebraBase', apex, equal:'sides', angleLabels:{ B:'2𝑥+10', C:rightExpr.replace('x','𝑥') } },
@@ -130,7 +130,7 @@ const NitohenQuestions = (() => {
     const t = choice(templates);
     const askApex = choice([true, false]);
     return {
-      id:id(), type:'E', title:'内角の和で方程式を作ろう', answer:askApex ? t.apex : t.base,
+      id:id(), type:'E', title:'内角の和で方程式を作ろう', answer:askApex ? t.apex : t.base, x:t.x,
       text:`\\( \\triangle ABC \\) は、\\( AB=AC \\) の二等辺三角形です。\\( \\angle BAC=(${t.a})^{\\circ} \\)、\\( \\angle ABC=(${t.b})^{\\circ} \\) のとき、\\( \\angle ${askApex ? 'BAC' : 'ABC'} \\) の大きさを求めなさい。`,
       target:askApex ? 'BAC' : 'ABC',
       diagram:{ mode:'algebraSum', apex:t.apex, equal:'sides', angleLabels:{ A:t.a.replace(/x/g,'𝑥'), B:t.b.replace(/x/g,'𝑥'), C:t.b.replace(/x/g,'𝑥') } },
@@ -144,12 +144,22 @@ const NitohenQuestions = (() => {
       process:`\\( (${t.a})+2(${t.b})=180 \\) を解いて \\( x=${t.x} \\)。よって答えは \\( ${askApex ? t.apex : t.base}^{\\circ} \\)。`
     };
   }
+  // 同じ回に同じ問題（同じ問題文）が2回出ないように、重なったら作り直す
+  function unique(makers) {
+    const seen = new Set();
+    return makers.map(mk => {
+      let q, tries = 0;
+      do { q = mk(); } while (seen.has(q.text) && ++tries < 30);
+      seen.add(q.text);
+      return q;
+    });
+  }
   function make(level) {
     if (level === 3) {
-      return shuffle([typeE(), typeE(), typeD(), typeC(), choice([typeA(2), typeB(2)])]);
+      return shuffle(unique([typeE, typeE, typeD, typeC, () => choice([typeA(2), typeB(2)])]));
     }
     const makers = level === 1 ? [() => typeA(1), () => typeB(1)] : [() => typeA(2), () => typeB(2), typeC];
-    return Array.from({ length: 5 }, () => choice(makers)());
+    return unique(Array.from({ length: 5 }, () => () => choice(makers)()));
   }
   return { make, degree };
 })();
